@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Namratha U | Aspiring Data Analyst & CSE Portfolio</title>
+  <meta name="description" content="Portfolio of Namratha U — Aspiring Data Analyst and B.E. Computer Science & Engineering student at HKBK College of Engineering, Bengaluru. Skilled in Python, SQL, Pandas, NumPy, Excel, and EDA." />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Background Particle Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-icon"><i class="fa-solid fa-chart-simple"></i></span>
+        <span class="logo-text">Namratha<span class="dot">.U</span></span>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#github-projects" class="nav-link">GitHub</a></li>
+        <li><a href="#achievements" class="nav-link">Achievements</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#resume" class="nav-link">Resume</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="theme-toggle" aria-label="Toggle Theme" title="Toggle Dark/Light Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="hero-container">
+
+        <!-- Left Side: Content & Intro -->
+        <div class="hero-content">
+          <div class="badge-pill">
+            <span class="badge-dot"></span> Aspiring Data Analyst • B.E. CSE (2023–2027)
+          </div>
+          <h1 class="hero-title">
+            Hi, I'm <span class="highlight-text">Namratha U</span>
+          </h1>
+          <h2 class="hero-subtitle">
+            <span class="typing-text" id="typingText"></span><span class="cursor">|</span>
+          </h2>
+          <p class="hero-description">
+            Computer Science Engineering student specializing in data analysis, visualization, and data-driven problem solving. Proficient in Python, SQL, Excel, and Exploratory Data Analysis (EDA), with practical experience delivering insights through data projects.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <i class="fa-solid fa-magnifying-glass-chart"></i> Explore Projects
+            </a>
+            <button type="button" class="btn btn-secondary" onclick="openResumeModal()">
+              <i class="fa-solid fa-file-lines"></i> View Resume
+            </button>
+          </div>
+
+          <div class="social-links">
+            <a href="https://github.com/namrathachn-98" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub - namrathachn-98">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/namratha-u-cse-engineer" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn - Namratha U">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:namrathachn98@gmail.com" aria-label="Email" title="namrathachn98@gmail.com">
+              <i class="fa-solid fa-envelope"></i>
+            </a>
+            <a href="tel:+919019849546" aria-label="Phone" title="+91 9019849546">
+              <i class="fa-solid fa-phone"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Side: Interactive 3D Profile Card -->
+        <div class="hero-photo-wrapper">
+          <div class="photo-card" id="photoCard">
+            <div class="photo-frame avatar-frame">
+              <div class="avatar-bg-grid"></div>
+              <div class="avatar-content">
+                <div class="avatar-ring">
+                  <span class="avatar-initials">NU</span>
+                </div>
+                <div class="avatar-role-tag">Aspiring Data Analyst</div>
+                <div class="avatar-meta">
+                  <span><i class="fa-solid fa-location-dot"></i> Bengaluru, Karnataka</span>
+                  <span><i class="fa-solid fa-building-columns"></i> HKBK College of Engineering</span>
+                </div>
+                <div class="avatar-mini-bars" aria-hidden="true">
+                  <span style="height: 45%"></span>
+                  <span style="height: 75%"></span>
+                  <span style="height: 60%"></span>
+                  <span style="height: 92%"></span>
+                  <span style="height: 82%"></span>
+                  <span style="height: 98%"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Skill Badges -->
+            <div class="floating-badge badge-1">
+              <i class="fa-solid fa-chart-line"></i>
+              <div>
+                <strong>Data Analytics & EDA</strong>
+                <span>Python • Pandas • SQL • Excel</span>
+              </div>
+            </div>
+
+            <div class="floating-badge badge-2">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <div>
+                <strong>92% PUC • 98% SSLC</strong>
+                <span>B.E. CSE (2023–2027)</span>
+              </div>
+            </div>
+
+            <div class="floating-badge badge-3">
+              <i class="fa-solid fa-cloud-bolt"></i>
+              <div>
+                <strong>18% Cost Reduction</strong>
+                <span>RL Cloud Auto-Scaling</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section-padding">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">Career Objective</span>
+          <h2>Data-Driven Analysis, Visualization & Problem Solving</h2>
+        </div>
+
+        <div class="about-summary-box glass-card">
+          <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+          <p class="summary-text">
+            Computer Science Engineering student specializing in data analysis, visualization, and data-driven problem solving. Proficient in Python, SQL, Excel, and Exploratory Data Analysis (EDA), with practical experience delivering insights through data projects. Seeking to leverage analytical capabilities in a professional Data Analyst role.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card glass-card">
+            <i class="fa-solid fa-magnifying-glass-chart card-icon"></i>
+            <h3>Exploratory Data Analysis</h3>
+            <p>Hands-on experience cleaning raw datasets and uncovering business trends across 541,909+ retail transaction records using Python, Pandas, NumPy, Matplotlib, and Seaborn.</p>
+          </div>
+
+          <div class="about-card glass-card">
+            <i class="fa-solid fa-database card-icon"></i>
+            <h3>SQL, Excel &amp; Web Basics</h3>
+            <p>Strong foundation in structured querying with SQL, spreadsheet analysis in Microsoft Excel, data cleaning, visualization, and HTML/CSS fundamentals.</p>
+          </div>
+
+          <div class="about-card glass-card">
+            <i class="fa-solid fa-robot card-icon"></i>
+            <h3>ML, Cloud &amp; Certifications</h3>
+            <p>Applied Reinforcement Learning to reduce cloud costs by 18%, backed by FutureSkills Prime Gold certifications in AWS ML (93%) &amp; Solutions Architect (92%) and Oracle Cloud.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="section-padding alt-bg">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">Academic Journey</span>
+          <h2>Education & Academic Distinction</h2>
+        </div>
+
+        <div class="education-timeline">
+          <!-- Item 1: Engineering -->
+          <div class="timeline-item glass-card">
+            <div class="timeline-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <h3>B.E. Computer Science and Engineering (2023 – 2027)</h3>
+                <span class="score-pill"><i class="fa-solid fa-calendar-check"></i> 2023 – 2027</span>
+              </div>
+              <h4>HKBK College of Engineering • Bengaluru, Karnataka</h4>
+              <p>Pursuing Bachelor of Engineering in Computer Science and Engineering with focus on Python, SQL, data analysis, machine learning, cloud computing, and IoT systems.</p>
+            </div>
+          </div>
+
+          <!-- Item 2: PUC -->
+          <div class="timeline-item glass-card">
+            <div class="timeline-badge"><i class="fa-solid fa-school"></i></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <h3>Pre-University (12th)</h3>
+                <span class="score-pill success-pill"><i class="fa-solid fa-award"></i> Percentage: 92%</span>
+              </div>
+              <h4>Nisarga Pre University</h4>
+              <p>Completed Pre-University (12th) education with strong academic performance, securing 92% overall percentage.</p>
+            </div>
+          </div>
+
+          <!-- Item 3: SSLC -->
+          <div class="timeline-item glass-card">
+            <div class="timeline-badge"><i class="fa-solid fa-book-open"></i></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <h3>SSLC (10th)</h3>
+                <span class="score-pill success-pill"><i class="fa-solid fa-trophy"></i> Percentage: 98%</span>
+              </div>
+              <h4>Nisarga High School</h4>
+              <p>Achieved top academic distinction in SSLC (10th) board examinations with an overall score of 98%.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section-padding">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">Analytical & Engineering Work</span>
+          <h2>Featured Projects</h2>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: E-Commerce Sales & Customer Analytics -->
+          <div class="project-card glass-card">
+            <div>
+              <div class="project-header">
+                <span class="project-type major-badge">EDA Project</span>
+                <span class="project-tech">Python • Pandas • NumPy • Matplotlib • Seaborn</span>
+              </div>
+              <h3>E-Commerce Sales & Customer Analytics</h3>
+              <p class="project-desc">
+                End-to-end exploratory data analysis on 541,909 retail transaction records from the Sample Superstore dataset to uncover actionable business insights.
+              </p>
+              <ul class="project-highlights">
+                <li><i class="fa-solid fa-check"></i> Executed exploratory data analysis on 541,909 retail transaction records using Python, Pandas, NumPy, Matplotlib, and Seaborn.</li>
+                <li><i class="fa-solid fa-check"></i> Cleaned raw transactional data to resolve inconsistencies prior to statistical and visual analysis.</li>
+                <li><i class="fa-solid fa-check"></i> Identified key business trends across sales, profit, customer segments, product categories, and geographic regions.</li>
+              </ul>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openProjectModal('ecommerce')">
+                <i class="fa-solid fa-circle-info"></i> Case Study
+              </button>
+              <a href="https://github.com/Namrathachn-98/Ecommerce-Sales-analysis" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <i class="fa-brands fa-github"></i> GitHub Repo
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 2: Cost-Aware Intelligent Auto-Scaling -->
+          <div class="project-card glass-card">
+            <div>
+              <div class="project-header">
+                <span class="project-type major-badge">Major Project</span>
+                <span class="project-tech">Python • Machine Learning • Reinforcement Learning</span>
+              </div>
+              <h3>Cost-Aware Intelligent Auto-Scaling Using Reinforcement Learning</h3>
+              <p class="project-desc">
+                Data-driven cloud resource allocation engine leveraging machine learning and Reinforcement Learning to balance performance and cloud infrastructure expenditure.
+              </p>
+              <ul class="project-highlights">
+                <li><i class="fa-solid fa-check"></i> Analyzed workload patterns and resource utilization to enable data-driven dynamic resource allocation in cloud environments.</li>
+                <li><i class="fa-solid fa-check"></i> Applied machine learning models to optimize resource utilization, application performance, and cloud expenditure.</li>
+                <li><i class="fa-solid fa-check"></i> Engineered an auto-scaling approach using Reinforcement Learning, achieving an 18% reduction in cloud infrastructure costs.</li>
+              </ul>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openProjectModal('autoscaler')">
+                <i class="fa-solid fa-circle-info"></i> Case Study
+              </button>
+              <a href="https://github.com/Namrathachn-98/cost-aware-cloud-autoscaler" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <i class="fa-brands fa-github"></i> GitHub Repo
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 3: AdhereX AI -->
+          <div class="project-card glass-card">
+            <div>
+              <div class="project-header">
+                <span class="project-type mini-badge">Hackathon Sprint</span>
+                <span class="project-tech">Predictive Healthcare • 3D Digital Twin • LLM</span>
+              </div>
+              <h3>AdhereX AI — Predictive Healthcare Platform</h3>
+              <p class="project-desc">
+                Built during the Aavishkar Pravah 2.0 24-hour hackathon sprint to combine predictive healthcare analytics with a 3D digital twin and LLM integration.
+              </p>
+              <ul class="project-highlights">
+                <li><i class="fa-solid fa-check"></i> Conceptualized and developed a predictive healthcare platform within a 24-hour hackathon sprint.</li>
+                <li><i class="fa-solid fa-check"></i> Integrated a 3D digital twin interface with Large Language Model (LLM) capabilities for interactive insights.</li>
+              </ul>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openProjectModal('adherex')">
+                <i class="fa-solid fa-circle-info"></i> Sprint Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GITHUB REPOSITORIES SECTION -->
+    <section id="github-projects" class="section-padding alt-bg">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">Open Source & Code</span>
+          <h2>GitHub Repositories (@namrathachn-98)</h2>
+          <p>Explore my public repositories covering Python data analytics, Reinforcement Learning cloud optimization, and hackathon builds.</p>
+        </div>
+
+        <div class="github-repos-grid">
+          <!-- Repo 1 -->
+          <div class="repo-card glass-card">
+            <div class="repo-top">
+              <div class="repo-icon"><i class="fa-solid fa-chart-pie"></i></div>
+              <span class="lang-tag py-tag">Jupyter Notebook</span>
+            </div>
+            <h3>Ecommerce-Sales-analysis</h3>
+            <p>Data analytics project using Python, Pandas, NumPy, Matplotlib, and Seaborn on retail transaction records to identify sales, profit, and segment trends.</p>
+            <div class="repo-links">
+              <a href="https://github.com/Namrathachn-98/Ecommerce-Sales-analysis" target="_blank" rel="noopener noreferrer" class="repo-btn demo-btn">
+                <i class="fa-brands fa-github"></i> View Repository
+              </a>
+            </div>
+          </div>
+
+          <!-- Repo 2 -->
+          <div class="repo-card glass-card">
+            <div class="repo-top">
+              <div class="repo-icon"><i class="fa-solid fa-cloud"></i></div>
+              <span class="lang-tag py-tag">Python</span>
+            </div>
+            <h3>cost-aware-cloud-autoscaler</h3>
+            <p>Reinforcement Learning-based intelligent cloud auto-scaling framework analyzing workload utilization and reducing cloud infrastructure costs by 18%.</p>
+            <div class="repo-links">
+              <a href="https://github.com/Namrathachn-98/cost-aware-cloud-autoscaler" target="_blank" rel="noopener noreferrer" class="repo-btn demo-btn">
+                <i class="fa-brands fa-github"></i> View Repository
+              </a>
+            </div>
+          </div>
+
+          <!-- Repo 3 -->
+          <div class="repo-card glass-card">
+            <div class="repo-top">
+              <div class="repo-icon"><i class="fa-solid fa-trophy"></i></div>
+              <span class="lang-tag js-tag">HTML</span>
+            </div>
+            <h3>TrinityForge-Hackathon</h3>
+            <p>Hackathon prototype repository built during collaborative rapid-prototyping sprints.</p>
+            <div class="repo-links">
+              <a href="https://github.com/Namrathachn-98/TrinityForge-Hackathon" target="_blank" rel="noopener noreferrer" class="repo-btn demo-btn">
+                <i class="fa-brands fa-github"></i> View Repository
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS & CERTIFICATIONS SECTION -->
+    <section id="achievements" class="section-padding">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">Credentials &amp; Recognition</span>
+          <h2>Certifications &amp; Hackathon Achievements</h2>
+          <p>FutureSkills Prime (Nasscom) Gold-category certifications, Oracle Academy credentials, and hackathon innovations.</p>
+        </div>
+
+        <!-- Filter Tab Buttons -->
+        <div class="filter-tabs">
+          <button class="tab-btn active" data-filter="all">All (6)</button>
+          <button class="tab-btn" data-filter="certifications">Certifications (4)</button>
+          <button class="tab-btn" data-filter="hackathons">Hackathons (2)</button>
+        </div>
+
+        <div class="credentials-grid" id="credentialsGrid">
+          <!-- Cert 1: Exploratory Data Analysis -->
+          <div class="doc-card glass-card" data-category="certifications">
+            <div class="doc-banner banner-training">
+              <span class="category-badge ms-badge">FutureSkills Prime</span>
+              <i class="fa-solid fa-magnifying-glass-chart banner-icon"></i>
+            </div>
+            <div class="doc-info">
+              <h3>Exploratory Data Analysis</h3>
+              <p>Certified in Exploratory Data Analysis through FutureSkills Prime, IT-ITeS SSC Nasscom (2026).</p>
+              <div class="doc-meta">
+                <span><i class="fa-solid fa-award"></i> IT-ITeS SSC Nasscom (2026)</span>
+                <button type="button" class="link-btn" onclick="openProjectModal('nasscom-eda')">Details <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 2: AWS Machine Learning -->
+          <div class="doc-card glass-card" data-category="certifications">
+            <div class="doc-banner banner-gold">
+              <span class="category-badge gold-badge">Gold Category • 93%</span>
+              <i class="fa-brands fa-aws banner-icon"></i>
+            </div>
+            <div class="doc-info">
+              <h3>AWS Machine Learning</h3>
+              <p>Earned Gold Category distinction (93%) in AWS Machine Learning from FutureSkills Prime, Nasscom (2026).</p>
+              <div class="doc-meta">
+                <span><i class="fa-solid fa-medal"></i> Nasscom Gold • 93%</span>
+                <button type="button" class="link-btn" onclick="openProjectModal('aws-ml')">Details <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 3: AWS Solutions Architect -->
+          <div class="doc-card glass-card" data-category="certifications">
+            <div class="doc-banner banner-gold">
+              <span class="category-badge gold-badge">Gold Category • 92%</span>
+              <i class="fa-solid fa-sitemap banner-icon"></i>
+            </div>
+            <div class="doc-info">
+              <h3>AWS Solutions Architect</h3>
+              <p>Earned Gold Category distinction (92%) in AWS Solutions Architect from FutureSkills Prime, Nasscom (2026).</p>
+              <div class="doc-meta">
+                <span><i class="fa-solid fa-medal"></i> Nasscom Gold • 92%</span>
+                <button type="button" class="link-btn" onclick="openProjectModal('aws-sa')">Details <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 4: Oracle Academy Certified -->
+          <div class="doc-card glass-card" data-category="certifications">
+            <div class="doc-banner banner-oracle">
+              <span class="category-badge cert-badge">Oracle Academy</span>
+              <i class="fa-solid fa-cloud banner-icon"></i>
+            </div>
+            <div class="doc-info">
+              <h3>Cloud Infrastructure Foundations</h3>
+              <p>Earned certification in Cloud Infrastructure Foundations from Oracle Academy, validating core cloud architecture and services knowledge.</p>
+              <div class="doc-meta">
+                <span><i class="fa-solid fa-certificate"></i> Oracle Certified</span>
+                <button type="button" class="link-btn" onclick="openProjectModal('oracle-cert')">Details <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hackathon 1: Smart India Hackathon 2025 -->
+          <div class="doc-card glass-card" data-category="hackathons">
+            <div class="doc-banner banner-sih">
+              <span class="category-badge saylor-badge">Hackathon 2025</span>
+              <i class="fa-solid fa-solar-panel banner-icon"></i>
+            </div>
+            <div class="doc-info">
+              <h3>Smart India Hackathon 2025</h3>
+              <p>Designed a solar mulching machine concept leveraging IoT technology for sustainable agricultural automation.</p>
+              <div class="doc-meta">
+                <span><i class="fa-solid fa-microchip"></i> IoT &amp; CleanTech Concept</span>
+                <button type="button" class="link-btn" onclick="openProjectModal('sih')">Details <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hackathon 2: Aavishkar Pravah 2.0 Hackathon -->
+          <div class="doc-card glass-card" data-category="hackathons">
+            <div class="doc-banner banner-aavishkar">
+              <span class="category-badge wadh-badge">24-Hr Sprint</span>
+              <i class="fa-solid fa-heart-pulse banner-icon"></i>
+            </div>
+            <div class="doc-info">
+              <h3>Aavishkar Pravah 2.0 Hackathon</h3>
+              <p>Developed AdhereX AI, a predictive healthcare platform featuring a 3D digital twin and LLM integration within a 24-hour sprint.</p>
+              <div class="doc-meta">
+                <span><i class="fa-solid fa-brain"></i> Predictive AI &amp; 3D Twin</span>
+                <button type="button" class="link-btn" onclick="openProjectModal('adherex')">Details <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="section-padding alt-bg">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">Competencies</span>
+          <h2>Technical Skills, Soft Skills & Languages</h2>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Technical Competencies -->
+          <div class="skill-group glass-card">
+            <h4><i class="fa-solid fa-code"></i> Programming, Database & Spreadsheets</h4>
+            <div class="skill-category-block">
+              <span class="skill-cat-label">Programming Languages</span>
+              <div class="skill-chips">
+                <span class="skill-chip"><i class="fa-brands fa-python"></i> Python</span>
+                <span class="skill-chip"><i class="fa-solid fa-c"></i> C</span>
+              </div>
+            </div>
+            <div class="skill-category-block">
+              <span class="skill-cat-label">Database</span>
+              <div class="skill-chips">
+                <span class="skill-chip"><i class="fa-solid fa-database"></i> SQL</span>
+              </div>
+            </div>
+            <div class="skill-category-block">
+              <span class="skill-cat-label">Spreadsheet</span>
+              <div class="skill-chips">
+                <span class="skill-chip"><i class="fa-solid fa-file-excel"></i> Microsoft Excel</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data Analysis & Visualization -->
+          <div class="skill-group glass-card">
+            <h4><i class="fa-solid fa-chart-column"></i> Data Analysis & Visualization</h4>
+            <div class="skill-category-block">
+              <span class="skill-cat-label">Data Analysis & Libraries</span>
+              <div class="skill-chips">
+                <span class="skill-chip"><i class="fa-solid fa-table"></i> Pandas</span>
+                <span class="skill-chip"><i class="fa-solid fa-cubes"></i> NumPy</span>
+                <span class="skill-chip"><i class="fa-solid fa-magnifying-glass-chart"></i> Exploratory Data Analysis (EDA)</span>
+              </div>
+            </div>
+            <div class="skill-category-block">
+              <span class="skill-cat-label">Visualization, Cleaning &amp; Web</span>
+              <div class="skill-chips">
+                <span class="skill-chip"><i class="fa-solid fa-broom"></i> Data Cleaning</span>
+                <span class="skill-chip"><i class="fa-solid fa-chart-line"></i> Data Visualization</span>
+                <span class="skill-chip"><i class="fa-solid fa-chart-area"></i> Matplotlib &amp; Seaborn</span>
+                <span class="skill-chip"><i class="fa-brands fa-html5"></i> HTML/CSS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Soft Skills & Languages -->
+        <div class="soft-skills-wrapper">
+          <h3 class="soft-title">Soft Skills & Languages</h3>
+          <div class="soft-skills-grid">
+            <div class="soft-card glass-card">
+              <i class="fa-solid fa-lightbulb"></i>
+              <h4>Analytical & Problem Solving</h4>
+              <p>Analytical Thinking, Problem Solving, and Quick Learner mindset for breaking down messy datasets into clear business findings.</p>
+            </div>
+            <div class="soft-card glass-card">
+              <i class="fa-solid fa-people-group"></i>
+              <h4>Collaboration & Execution</h4>
+              <p>Communication, Teamwork, and Time Management proven across 24-hour hackathon sprints and academic projects.</p>
+            </div>
+            <div class="soft-card glass-card">
+              <i class="fa-solid fa-language"></i>
+              <h4>Languages</h4>
+              <p>Fluent in <strong>English</strong> and <strong>Kannada</strong> for technical documentation, presentations, and cross-functional teamwork.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME SECTION -->
+    <section id="resume" class="section-padding">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">Curriculum Vitae</span>
+          <h2>Interactive Resume Overview</h2>
+          <p>View my full structured resume or save a clean PDF copy directly from your browser.</p>
+        </div>
+
+        <div class="resume-grid">
+          <div class="resume-card glass-card resume-featured">
+            <div class="resume-card-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <h3>Namratha U — Data Analyst Resume</h3>
+            <p>Includes Career Objective, B.E. CSE Education (HKBK College of Engineering), 92% PUC &amp; 98% SSLC scores, Technical Skills, EDA &amp; RL Projects, Nasscom FutureSkills Prime &amp; Oracle Academy Certifications, and Hackathons.</p>
+            <div class="resume-actions">
+              <button type="button" class="btn btn-primary" onclick="openResumeModal()">
+                <i class="fa-solid fa-eye"></i> Preview Full Resume
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="printResume()">
+                <i class="fa-solid fa-print"></i> Print / Save as PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section-padding alt-bg">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">Get In Touch</span>
+          <h2>Contact Namratha U</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info glass-card">
+            <h3>Direct Contact Details</h3>
+            <p>Seeking Data Analyst internships and entry-level opportunities in data analysis, visualization, and Python/SQL analytics.</p>
+
+            <div class="info-item">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <strong>Email</strong>
+                <p><a href="mailto:namrathachn98@gmail.com">namrathachn98@gmail.com</a></p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <i class="fa-brands fa-github"></i>
+              <div>
+                <strong>GitHub</strong>
+                <p><a href="https://github.com/namrathachn-98" target="_blank" rel="noopener noreferrer">github.com/namrathachn-98</a></p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <i class="fa-brands fa-linkedin"></i>
+              <div>
+                <strong>LinkedIn</strong>
+                <p><a href="https://www.linkedin.com/in/namratha-u-cse-engineer" target="_blank" rel="noopener noreferrer">linkedin.com/in/namratha-u-cse-engineer</a></p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <i class="fa-solid fa-phone"></i>
+              <div>
+                <strong>Phone</strong>
+                <p><a href="tel:+919019849546">+91 9019849546</a></p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <strong>Location</strong>
+                <p>Bengaluru, Karnataka, India</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form glass-card" id="contactForm">
+            <h3>Send Me a Message</h3>
+            <div class="form-group">
+              <input type="text" id="senderName" placeholder="Your Name" required />
+            </div>
+            <div class="form-group">
+              <input type="email" id="senderEmail" placeholder="Your Email Address" required />
+            </div>
+            <div class="form-group">
+              <input type="text" id="messageSubject" placeholder="Subject" required />
+            </div>
+            <div class="form-group">
+              <textarea id="messageBody" placeholder="Your Message" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-paper-plane"></i> Compose Email Message
+            </button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="section-container footer-content">
+      <p>&copy; 2026 Namratha U. Aspiring Data Analyst &bull; B.E. Computer Science &amp; Engineering.</p>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE MODAL FOR PROJECT CASE STUDIES & RESUME -->
+  <div class="modal-overlay" id="detailModal" aria-hidden="true">
+    <div class="modal-content glass-card">
+      <button type="button" class="modal-close" onclick="closeModal()" aria-label="Close Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-header">
+        <span class="modal-tag" id="modalTag">Details</span>
+        <h3 id="modalTitle">Title</h3>
+        <p id="modalSub">Subtitle</p>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- DEDICATED PRINTABLE RESUME CONTAINER (Visible on Print) -->
+  <section class="printable-resume" id="printableResume" aria-hidden="true">
+    <header class="pr-header">
+      <h1>Namratha U</h1>
+      <p class="pr-role">Aspiring Data Analyst | B.E. Computer Science &amp; Engineering</p>
+      <p class="pr-contact">
+        namrathachn98@gmail.com | +91 9019849546 | Bengaluru, Karnataka<br />
+        linkedin.com/in/namratha-u-cse-engineer | github.com/namrathachn-98
+      </p>
+    </header>
+    <div class="pr-section">
+      <h2>CAREER OBJECTIVE</h2>
+      <p>Computer Science Engineering student specializing in data analysis, visualization, and data-driven problem solving. Proficient in Python, SQL, Excel, and Exploratory Data Analysis (EDA), with practical experience delivering insights through data projects. Seeking to leverage analytical capabilities in a professional Data Analyst role.</p>
+    </div>
+    <div class="pr-section">
+      <h2>EDUCATION</h2>
+      <p><strong>B.E. Computer Science and Engineering | 2023–2027</strong> — <em>HKBK College of Engineering</em></p>
+      <p><strong>Pre-University (12th)</strong> — <em>Nisarga Pre University | Percentage: 92%</em></p>
+      <p><strong>SSLC (10th)</strong> — <em>Nisarga High School | Percentage: 98%</em></p>
+    </div>
+    <div class="pr-section">
+      <h2>TECHNICAL SKILLS</h2>
+      <p><strong>Programming:</strong> Python, C</p>
+      <p><strong>Data Analysis:</strong> Pandas, NumPy, Exploratory Data Analysis (EDA)</p>
+      <p><strong>Database:</strong> SQL &nbsp;|&nbsp; <strong>Spreadsheet:</strong> Microsoft Excel</p>
+      <p><strong>Other:</strong> Data Cleaning, Data Visualization, HTML/CSS</p>
+      <p><strong>Soft Skills:</strong> Analytical Thinking, Problem Solving, Communication, Teamwork, Time Management, Quick Learner</p>
+    </div>
+    <div class="pr-section">
+      <h2>PROJECTS</h2>
+      <p><strong>E-Commerce Sales &amp; Customer Analytics – EDA Project</strong></p>
+      <ul>
+        <li>Executed exploratory data analysis on 541,909 retail transaction records from the Sample Superstore dataset using Python, Pandas, NumPy, Matplotlib, and Seaborn.</li>
+        <li>Identified key business trends across sales, profit, customer segments, product categories, and geographic regions after cleaning raw data.</li>
+      </ul>
+      <p><strong>Cost-Aware Intelligent Auto-Scaling Using Reinforcement Learning (Major Project)</strong></p>
+      <ul>
+        <li>Analyzed workload patterns and resource utilization to enable data-driven dynamic resource allocation in cloud environments.</li>
+        <li>Applied machine learning models to optimize resource utilization, application performance, and cloud expenditure.</li>
+        <li>Engineered an auto-scaling approach using Reinforcement Learning, achieving an 18% reduction in cloud infrastructure costs.</li>
+      </ul>
+    </div>
+    <div class="pr-section">
+      <h2>CERTIFICATIONS</h2>
+      <ul>
+        <li><strong>Exploratory Data Analysis</strong> – FutureSkills Prime, IT-ITeS SSC Nasscom (2026).</li>
+        <li><strong>AWS Machine Learning</strong> – FutureSkills Prime, Nasscom (Gold Category: 93%, 2026).</li>
+        <li><strong>AWS Solutions Architect</strong> – FutureSkills Prime, Nasscom (Gold Category: 92%, 2026).</li>
+        <li><strong>Cloud Infrastructure Foundations</strong> – Oracle Academy Certified.</li>
+      </ul>
+    </div>
+    <div class="pr-section">
+      <h2>ACHIEVEMENTS &amp; ACTIVITIES</h2>
+      <p><strong>Smart India Hackathon 2025:</strong> Designed a solar mulching machine concept leveraging IoT technology.</p>
+      <p><strong>Aavishkar Pravah 2.0 Hackathon:</strong> Developed AdhereX AI, a predictive healthcare platform featuring a 3D digital twin and LLM integration within a 24-hour sprint.</p>
+    </div>
+    <div class="pr-section">
+      <h2>LANGUAGES</h2>
+      <p>Kannada, English</p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
