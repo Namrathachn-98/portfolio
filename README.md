@@ -1,6 +1,6 @@
 # Namratha U — Aspiring Data Analyst & CSE Portfolio
 
-A responsive, glassmorphic personal portfolio website built for **Namratha U**, inspired by [Darshankbd/web-portfolio](https://github.com/Darshankbd/web-portfolio) and tailored to her resume and public GitHub repositories.
+A responsive, glassmorphic personal portfolio website built  **Namratha U**,and tailored to her resume and public GitHub repositories.
 
 ## Features
 
